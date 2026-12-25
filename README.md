@@ -34,6 +34,10 @@ uv venv && uv pip install fonttools brotli
 .venv/bin/python build.py path/to/Inter-UI-Regular.ttf
 ```
 
+## Prior art
+
+We looked for prior art and could only find [braille-encode](https://github.com/qntm/braille-encode). It uses the same layout, one column per hex digit with the most significant bit at the top, but it converts binary data into Unicode Braille characters. Dothex is a font, so the text itself stays ordinary hex.
+
 ## Licence
 
-The fonts are based on [Inter](https://rsms.me/inter/) by Rasmus Andersson and are under the [SIL Open Font License 1.1](fonts/OFL.txt).
+The code and page are under the [MIT License](LICENSE). The fonts, including the copies embedded in `index.html`, are based on [Inter](https://rsms.me/inter/) by Rasmus Andersson, so they stay under the [SIL Open Font License 1.1](fonts/OFL.txt). It's also permissive: you can use, modify and redistribute them, but not sell them on their own, and modified versions must keep the same licence.
