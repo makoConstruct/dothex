@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dothex type specimen</title>
+<meta name="claude:search" content="A type specimen for Dothex, a variable font and four static ones that draw each hex digit as a column of four binary dots. Type any text to see its SHA-256 hash set in circles and squares, slide the weight from round dots to thick squares, and download the font files. Pink and dark plum, with large dot patterns like punched tape.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--bg:light-dark(#f3a9b8,#260a18);--ink:light-dark(#260a18,#f7b6c3);--mark:light-dark(#1a2be0,#fff07a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter UI',Inter,sans-serif;overflow-x:clip;text-rendering:geometricPrecision}
+section{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+section>*{max-width:1240px;margin-inline:auto}
+.flip{background:var(--ink);color:var(--bg);--mark:light-dark(#fff07a,#1a2be0)}
+h1,h2{line-height:1.05;letter-spacing:-.025em;margin:0}
+h1{font-size:52px}h2{font-size:34px}
+p{max-width:60ch;margin:14px 0 0}
+.x{white-space:nowrap;font-kerning:none}
+.x span{display:inline-block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
+.big{--u:136px;font:calc(var(--u)*1.530435)/var(--u) 'Dothex Square 120';width:calc(var(--u)*4)}
+.big span{display:block;height:var(--u)}
+label{display:block;margin-top:32px;font-weight:700}
+input{display:block;width:100%;max-width:420px;height:48px;margin-top:6px;padding:0 14px;font:16px 'Inter UI',sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:0}
+input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.plain{font-size:14px;overflow-wrap:anywhere;margin-top:12px;max-width:420px}
+.cut{container-type:inline-size;margin-top:36px}
+.cut div:first-child{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cut .x{font-size:9.46cqi;line-height:.975;margin-top:4px}
+.key{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));margin-top:28px;text-align:center}
+.key i{display:block;font:normal clamp(62px,8.2vw,107px)/.975 'Dothex Round'}
+.key b{font-size:20px}
+button,.get a{font:700 15px/1 'Inter UI',sans-serif;color:inherit;background:none;border:2px solid currentColor;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+button:hover,.get a:hover{background:var(--ink);color:var(--bg)}
+.flip button:hover,.flip .get a:hover{background:var(--bg);color:var(--ink)}
+button:focus-visible,.get a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.get{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dl,#all{display:none!important}.can .dl,.zip #all{display:inline-flex!important}
+#msg{min-height:1.55em}
+input[type=range]{max-width:none;height:44px;padding:0;border:0;accent-color:var(--ink)}
+.cut label{margin:0}#vf{font-family:Dothex;margin-block:20px!important}
+.eq{margin-inline:1.25em 1em}
+.same{margin-top:28px;overflow-wrap:anywhere}.same .x{font-family:'Dothex Square'}
+.small{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,auto);gap:14px 28px;align-items:center;margin-top:28px}
+.small .x{line-height:1.1!important}
+@media(max-width:1000px){.big{--u:92px}.hero{gap:32px}}
+@media(max-width:700px){h1{font-size:44px}h2{font-size:29px}.hero{grid-template-columns:minmax(0,1fr)}.big{--u:80px;order:-1}
+.cut .x{font-size:18.92cqi}.cut .x span{display:block}.key{grid-template-columns:repeat(8,minmax(0,1fr));row-gap:16px}
+.small{gap:14px;font-size:14px}}
+</style></head><body>
+
+<section class="flip"><div class="hero">
+<div><h1>Dothex</h1>
+<p>Four cuts of Inter in which every hex digit is a column of four dots: its value in binary. The square here is a whole SHA-256, 64 characters in four lines.</p>
+<label for="src">Hash some text</label><input id="src" value="dothex" autocomplete="off" spellcheck="false">
+<div class="plain" id="plain">{{HASH}}</div></div>
+<div class="big x" id="big" aria-hidden="true"></div>
+</div></section>
+
+<section><h2>Density comparison</h2>
+<div class="same" id="same"></div></section>
+
+<section class="flip"><h2>The four cuts</h2>
+<p>The same hash in each. Every character is the same width in all four, so switching cuts never reflows a line. The text underneath is ordinary hex, so it selects and copies as usual.</p>
+<p><button id="all">Download all (.zip)</button></p><p id="msg" role="status"></p>
+<div id="cuts"></div></section>
+
+<section><h2>Round to square, as a weight</h2>
+<p>Dothex is also one variable font. From weight 100 to 700 the dots grow; from 700 to 900 their corners fill out until they are squares. Three of the cuts sit on that line. Letters outside a–f don’t change.</p>
+<div class="cut"><div><b><label for="w">Weight <output id="wv" for="w">550</output></label></b></div>
+<input type="range" id="w" min="100" max="900" value="550">
+<div class="x" id="vf"></div>
+<div class="get" id="stops"></div><div class="get" id="vget"></div></div></section>
+
+<section class="flip"><h2>Reading a column</h2>
+<p>From the top, the dots are worth 8, 4, 2 and 1. Add up the ones you see. Zero is an empty column.</p>
+<div class="key" id="key"></div></section>
+
+<section><h2>At text sizes</h2>
+<p>The first 16 characters at 8, 12, 16 and 24px.</p>
+<div class="small" id="small"></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),cuts=[
+['Dothex Round 75','Circles, 0.75 character widths'],['Dothex Round','Circles, 1 character width'],
+['Dothex Square','Squares, 1 character width'],['Dothex Square 120','Squares, 1.2 character widths']];
+const split=(h,n)=>h.match(new RegExp(`.{${n}}`,'g')).map(s=>`<span>${s}</span>`).join('');
+$('key').innerHTML=[...'0123456789abcdef'].map(c=>`<div><i>${c}</i><b>${c}</b></div>`).join('');
+const file=(f,e)=>`fonts/${f.replace(/ /g,'')}.${e}`;
+const btns=f=>`<div class="get">${['ttf','woff2'].map(e=>`<a class="dl" href="${file(f,e)}" download aria-label="Download ${f} as ${e.toUpperCase()}">${e.toUpperCase()}</a>`).join('')}<button data-css="${f}" aria-label="Copy CSS for ${f}">Copy CSS</button></div>`;
+$('vget').outerHTML=btns('Dothex');
+const show=h=>{
+ $('plain').textContent=h;$('big').innerHTML=split(h,16);
+ $('cuts').innerHTML=cuts.map(([f,d])=>`<div class="cut"><div><b>${f}</b><span>${d}</span></div><div class="x" style="font-family:'${f}'">${split(h,32)}</div>${btns(f)}</div>`).join('');
+ $('vf').innerHTML=split(h,32);$('same').innerHTML=`${h}<span class="eq">=</span> <span class="x">${h}</span>`;
+ $('small').innerHTML=cuts.map(([f])=>`<div>${f}</div>`+[8,12,16,24].map(s=>`<div class="x" style="font:${s}px '${f}'">${h.slice(0,16)}</div>`).join('')).join('');
+};
+const wt=()=>{$('wv').textContent=$('w').value;$('vf').style.fontWeight=$('w').value};
+$('w').addEventListener('input',wt);wt();
+$('stops').innerHTML=[[100,'Round 75'],[400,'Round'],[700,'Largest circles'],[900,'Square 120']].map(([w,t])=>`<button data-w="${w}">${w}, ${t}</button>`).join('');
+$('stops').onclick=e=>{const b=e.target.closest('button');if(b){$('w').value=b.dataset.w;$('w').dispatchEvent(new Event('input'))}};
+let n=0;
+const run=async()=>{const m=++n;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('src').value));
+ if(m===n)show([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''))}catch{$('src').disabled=true}};
+show($('plain').textContent);$('src').addEventListener('input',run);
+document.fonts.ready.then(run);
+
+// Downloads. Opened from disk, the links work by themselves. On claude.ai the
+// page has to hand files to the viewer's app; some viewers can't use that.
+const say=t=>$('msg').textContent=t,root=document.documentElement;
+let dl=null;
+const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return new Uint8Array(await r.arrayBuffer())};
+const crc=b=>{let c=-1;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return~c>>>0};
+const zip=files=>{ // uncompressed zip
+ const out=[],dir=[];let at=0,size=0;
+ for(const [name,data] of files){
+  const n=new TextEncoder().encode(name),h=new DataView(new ArrayBuffer(26));
+  h.setUint16(0,20,true);h.setUint16(8,33,true); // version; date 1980-01-01
+  h.setUint32(10,crc(data),true);h.setUint32(14,data.length,true);h.setUint32(18,data.length,true);h.setUint16(22,n.length,true);
+  const o=new DataView(new ArrayBuffer(16));o.setUint32(12,at,true);
+  out.push(new Uint8Array([80,75,3,4]),h.buffer,n,data);
+  dir.push(new Uint8Array([80,75,1,2,20,0]),h.buffer,o.buffer.slice(2),n);
+  at+=30+n.length+data.length;size+=46+n.length}
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,at,true);
+ return new Blob([...out,...dir,e.buffer])};
+const save=async(filename,make)=>{
+ say(`Preparing ${filename}…`);
+ try{await dl.save({filename,data:await make()});say(`${filename} saved.`)}
+ catch(e){say(e?.code==='declined'?'Download cancelled.':e?.code==='rate_limited'?'Another download is still waiting. Try again in a moment.':`Couldn’t download ${filename}. Copy CSS still works.`)}};
+$('all').onclick=()=>save('Dothex.zip',async()=>zip(await Promise.all([...['Dothex',...cuts.map(c=>c[0])].flatMap(f=>[file(f,'ttf'),file(f,'woff2')]),'fonts/OFL.txt'].map(async p=>[p.replace('fonts/','Dothex/'),await get(p)]))));
+document.onclick=async e=>{
+ const a=e.target.closest('a.dl'),b=e.target.closest('[data-css]');
+ if(a&&dl){e.preventDefault();const p=a.getAttribute('href');save(p.split('/').pop(),()=>get(p))}
+ if(b){const f=b.dataset.css,face=document.querySelector('style').textContent.split('\n').find(l=>l.startsWith(`@font-face{font-family:'${f}';`));
+  try{await navigator.clipboard.writeText(`/* ${f}: hex digits only. Based on Inter UI, SIL Open Font License 1.1 */\n${face}\n`);b.textContent='Copied'}catch{b.textContent='Copy blocked'}
+  setTimeout(()=>b.textContent='Copy CSS',1600)}};
+if(location.protocol==='file:')root.classList.add('can');
+else (async()=>{try{dl=await window.claude?.use?.('downloads')}catch{}
+ if(dl)root.classList.add('can','zip');else say('Font files can’t be downloaded in this view. Copy CSS gives you the hex digits as an embedded web font.')})();
+}</script>
+<script type="module">const h=self.claude?.hot,ids=['src','w'],$=i=>document.getElementById(i);h?.snapshot(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));h?.ready(d=>ids.forEach(i=>{if(d?.[i]!=null){$(i).value=d[i];$(i).dispatchEvent(new Event('input'))}}))</script>
+</body></html>

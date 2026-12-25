@@ -1,0 +1,39 @@
+# Dothex
+
+Fonts that draw each hex digit as a column of four dots: its value in binary, 8 at the top, 1 at the bottom. A hash takes about 30% of the width it does in Inter at the same font size, and it's still ordinary text, so it selects and copies as hex.
+
+![A SHA-256 hash set in Dothex Square 120](preview.png)
+
+[See the specimen page](https://claude.ai/artifact/2kqpQN1RCgZeaP3JHn3DDA), or open `index.html`.
+
+## Fonts
+
+All are in [`fonts/`](fonts), as TTF and WOFF2.
+
+| Font | Dots |
+|---|---|
+| Dothex Round 75 | circles, 0.75 of the character width |
+| Dothex Round | circles, exactly the character width, so neighbours touch |
+| Dothex Square | squares, exactly the character width, so they sit flush |
+| Dothex Square 120 | squares, 1.2 × the character width, so they overlap |
+| Dothex | variable: weight 100 to 900 goes from Round 75 to Square 120 |
+
+Only `0-9` and lowercase `a-f` are changed. Everything else, including `A-F`, is Inter UI Regular. Zero is an empty column.
+
+```css
+@font-face { font-family: "Dothex Square"; src: url("fonts/DothexSquare.woff2") format("woff2"); }
+.hash { font-family: "Dothex Square"; }
+```
+
+## Building
+
+`build.py` makes the fonts and `index.html` (from `page.html`). It needs the `Inter-UI-Regular.ttf` and `Inter-UI-Bold.ttf` files from Inter UI 2.4, in the same folder.
+
+```sh
+uv venv && uv pip install fonttools brotli
+.venv/bin/python build.py path/to/Inter-UI-Regular.ttf
+```
+
+## Licence
+
+The fonts are based on [Inter](https://rsms.me/inter/) by Rasmus Andersson and are under the [SIL Open Font License 1.1](fonts/OFL.txt).
