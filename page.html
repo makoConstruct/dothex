@@ -6,7 +6,7 @@
 /*FONTS*/
 :root{color-scheme:light dark;--bg:light-dark(#f3a9b8,#260a18);--ink:light-dark(#260a18,#f7b6c3);--mark:light-dark(#1a2be0,#fff07a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;--faint:color-mix(in srgb,currentColor 13%,transparent)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter UI',Inter,sans-serif;overflow-x:clip;text-rendering:geometricPrecision}
 section{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 section>*{max-width:1240px;margin-inline:auto}
@@ -20,7 +20,7 @@ p{max-width:60ch;margin:14px 0 0}
 .big{grid-column:1/-1} /* its text is sized by snap() */
 .big .x span{display:block}
 label{display:block;margin-top:32px;font-weight:700}
-input{display:block;width:100%;max-width:420px;height:48px;margin-top:6px;padding:0 14px;font:16px 'Inter UI',sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:0}
+input{display:block;width:100%;max-width:420px;height:48px;margin-top:6px;padding:0 14px;font:16px 'Inter UI',sans-serif;color:inherit;background:var(--faint);border:0;border-radius:0}
 input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .plain{font-size:14px;overflow-wrap:anywhere;margin-top:12px;max-width:420px}
 .cut{container-type:inline-size;margin-top:36px}
@@ -30,20 +30,23 @@ input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .key{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));margin-top:28px;text-align:center}
 .key i{display:block;font:normal clamp(62px,8.2vw,107px)/.975 'Dothex Round'}
 .key b{font-size:20px}
-button,.get a{font:700 15px/1 'Inter UI',sans-serif;color:inherit;background:none;border:2px solid currentColor;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+button,.get a{font:700 15px/1 'Inter UI',sans-serif;color:inherit;background:var(--faint);border:0;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
 button:hover,.get a:hover{background:var(--ink);color:var(--bg)}
 .flip button:hover,.flip .get a:hover{background:var(--bg);color:var(--ink)}
 button:focus-visible,.get a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 .get{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* Download icon: an equilateral triangle whose tip reaches the bottom of a line */
+.dl::before,#all::before{content:'';flex:none;width:12px;height:10.39px;margin-right:8px;background:currentColor;clip-path:path('M0 0H12L6 10.39ZM0 7.39H12V10.39H0Z')}
 .dl,#all{display:none!important}.can .dl,.zip #all{display:inline-flex!important}
 #msg{min-height:1.55em}
-input[type=range]{max-width:none;height:44px;padding:0;border:0;accent-color:var(--ink)}
+input[type=range]{max-width:none;height:44px;padding:0;background:none;accent-color:var(--ink)}
 .cut label{margin:0}#vf{font-family:Dothex;margin-block:20px!important}
 #knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px}#knobs>div{display:block}#knobs+.x{margin-block:20px!important}
 #jf,#jm{font-family:'Dothex Joined Variable'}.set{max-width:none;font-size:14px}code{overflow-wrap:anywhere}
 .flip input[type=range]{accent-color:var(--bg)}
-.eq{margin-inline:1.25em 1em}
-.same{margin-top:28px;overflow-wrap:anywhere}.same .x{font-family:'Dothex Square 120'}
+.same{margin-top:28px;line-height:1.3}
+.same>div{display:inline-grid;width:max-content;grid-template-columns:auto auto;gap:.4em .5em;white-space:nowrap} /* sized by snap() */
+.same .x{justify-self:end;font-family:'Dothex Joined'}
 .small{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,auto);gap:14px 28px;align-items:center;margin-top:28px}
 .small .x{line-height:1.1!important}
 @media(max-width:1000px){.hero{gap:32px}}
@@ -54,30 +57,27 @@ input[type=range]{max-width:none;height:44px;padding:0;border:0;accent-color:var
 
 <section class="flip"><div class="hero">
 <div><h1>Dothex</h1>
-<p>Six cuts of Inter in which every hex digit is a column of four dots: its value in binary. The five big rows are SHA-256 hashes, each the hash of the one above it, in five styles: flush squares, dots, thick squares, joined, and joined with every setting at its maximum.</p></div>
+<p>A parametric font for efficiently displaying hexadecimal hashes.</p></div>
 <div><label for="src">Hash some text</label><input id="src" value="dothex" autocomplete="off" spellcheck="false">
 <div class="plain" id="plain">{{HASH}}</div></div>
 <div class="big" id="big" aria-hidden="true" data-rows="{{ROWS}}"></div>
 </div></section>
 
-<section><h2>Density comparison</h2>
+<section><h2>3.4× denser</h2>
 <div class="same" id="same"></div></section>
 
-<section class="flip"><h2>The six cuts</h2>
-<p>The same hash in each. Every character is the same width in all six, so switching cuts never reflows a line. The text underneath is ordinary hex, so it selects and copies as usual.</p>
+<section class="flip"><h2>Variants</h2>
 <p><button id="all">Download all (.zip)</button></p><p id="msg" role="status"></p>
 <div id="cuts"></div></section>
 
-<section><h2>Round to square, as a weight</h2>
-<p>Dothex is also one variable font. From weight 100 to 400 the dots grow until they touch. From 400 to 700 their corners harden into squares, and from 700 to 1000 the squares grow until they crowd out the gaps. Every cut but Joined sits on that line; Joined has its own variable font below. Letters outside a–f don’t change.</p>
+<section><h2>Variable font: Squaring</h2>
 <div class="cut"><div><b><label for="w">Weight <output id="wv" for="w">550</output></label></b></div>
 <input type="range" id="w" min="100" max="1000" value="550">
 <div class="x" id="vf"></div>
 <div class="mini" id="vm" style="font-family:Dothex"></div>
 <div class="get" id="stops"></div><div class="get" id="vget"></div></div></section>
 
-<section class="flip"><h2>Joined, with every parameter</h2>
-<p>Dothex Joined Variable has three axes. Weight closes the gap between dots until they’re flush at 700, then swells them to 1.5 times their spacing at 1000. Roundness curves their outer corners. Melt fills in the inside corners and thickens the necks between dots that only touch diagonally.</p>
+<section class="flip"><h2>Variable font: Joined</h2>
 <div class="cut"><div class="knobs" id="knobs"></div>
 <div class="x" id="jf"></div>
 <div class="mini" id="jm"></div>
@@ -85,8 +85,8 @@ input[type=range]{max-width:none;height:44px;padding:0;border:0;accent-color:var
 <div class="get" id="jget"></div>
 <p class="set"><code id="jcss"></code></p></div></section>
 
-<section><h2>Reading a column</h2>
-<p>From the top, the dots are worth 8, 4, 2 and 1. Add up the ones you see. Zero is an empty column.</p>
+<section><h2>They're just binary</h2>
+<p>From the bottom, 1, 2, 4, 8. A hexadecimal letter's dothex char is just the bits that sum to its value.</p>
 <div class="key" id="key"></div></section>
 
 <section class="flip"><h2>At text sizes</h2>
@@ -101,8 +101,8 @@ const $=i=>document.getElementById(i),cuts=[
 ['Dothex Joined','Rounded squares, melted together wherever they touch']];
 let hashes=$('big').dataset.rows.split(' ');
 // The rows at the top of the page: style, and dot size relative to the space between dots
-const looks=[["font-family:'Dothex Square'",1],["font-family:'Dothex Round'",1],["font-family:'Dothex Square 150'",1.5],["font-family:'Dothex Joined'",.89],
-["font-family:'Dothex Joined Variable';font-weight:1000;font-variation-settings:'ROND' 100,'MELT' 100",1.5]];
+const looks=[["font-family:'Dothex Joined Variable';font-weight:1000;font-variation-settings:'ROND' 100,'MELT' 100",1.5],["font-family:'Dothex Square 150'",1.5],["font-family:'Dothex Round 75'",.75],["font-family:'Dothex Joined'",.89],
+["font-family:'Dothex Square'",1]];
 const split=(h,n)=>h.match(new RegExp(`.{${n}}`,'g')).map(s=>`<span>${s}</span>`).join('');
 $('key').innerHTML=[...'0123456789abcdef'].map(c=>`<div><i>${c}</i><b>${c}</b></div>`).join('');
 const mini=h=>[20,16,12,8].map(s=>`<span style="font-size:${s}px">${h}</span>`).join(''); // the whole hash at text sizes
@@ -126,14 +126,16 @@ const snap=()=>{
   if(e.children.length!==64/cols)e.innerHTML=split(e.textContent,cols); // digits don't join across spans, so only split where the line does
   const p=even(e.parentNode.clientWidth/cols);e.style.fontSize=p*2816/460+'px';e.style.lineHeight=6*p+'px';
   place(e,p,+(e.style.fontFamily.match(/Square (\d+)/)?.[1]??100)/100)}};
-addEventListener('resize',snap);
+// The density demo: the plain hash and its equals sign fill the width
+const fit=()=>{const e=$('same').firstChild,w=$('same').clientWidth;e.style.fontSize='100px';e.style.fontSize=Math.floor(1e4*w/e.getBoundingClientRect().width)/100+'px'};
+addEventListener('resize',()=>{snap();fit()});
 const show=list=>{
  hashes=list;const h=list[0];
  $('plain').textContent=h;
  $('cuts').innerHTML=cuts.map(([f,d])=>`<div class="cut"><div><b>${f}</b><span>${d}</span></div><div class="x" style="font-family:'${f}'">${split(h,32)}</div><div class="mini" style="font-family:'${f}'">${mini(h)}</div>${btns(f)}</div>`).join('');
- for(const i of ['v','j']){$(i+'f').innerHTML=split(h,32);$(i+'m').innerHTML=mini(h)}$('same').innerHTML=`${h}<span class="eq">=</span> <span class="x">${h}</span>`;
+ for(const i of ['v','j']){$(i+'f').innerHTML=split(h,32);$(i+'m').innerHTML=mini(h)}$('same').innerHTML=`<div><span>${h}</span><span>=</span><span class="x">${h}</span></div>`;
  $('small').innerHTML=cuts.map(([f])=>`<div>${f}</div>`+[8,12,16,24].map(s=>`<div class="x" style="font:${s}px '${f}'">${h.slice(0,16)}</div>`).join('')).join('');
- snap();
+ snap();fit();
 };
 const wt=()=>{$('wv').textContent=$('w').value;$('vf').style.fontWeight=$('vm').style.fontWeight=$('w').value};
 $('w').addEventListener('input',wt);wt();
@@ -145,14 +147,14 @@ const turn=()=>{const [w,r,m]=knobs.map(([i])=>$(i+'o').textContent=$(i).value),
  for(const i of ['jf','jm']){$(i).style.fontWeight=w;$(i).style.fontVariationSettings=v}
  $('jcss').textContent=`font: ${w} 24px "Dothex Joined Variable"; font-variation-settings: ${v};`};
 $('knobs').addEventListener('input',turn);turn();
-$('jstops').innerHTML=[['Default',400,80,60],['Thin',100,100,100],['Beads',400,100,0],['Pebble',700,100,100],['Blob',1000,100,100],['Crisp',700,0,0],['Slab',1000,0,0],['Inlet',400,0,100]].map(([t,...v])=>`<button data-v="${v}">${t}</button>`).join('');
+$('jstops').innerHTML=[['Default',400,80,60],['Thin',100,100,100],['Beads',400,100,0],['Pebble',700,100,100],['Thicc',1000,100,100],['Crisp',700,0,0],['Slab',1000,0,0],['Inlet',400,0,100]].map(([t,...v])=>`<button data-v="${v}">${t}</button>`).join('');
 $('jstops').onclick=e=>{const b=e.target.closest('button');if(b){b.dataset.v.split(',').forEach((x,i)=>$(knobs[i][0]).value=x);turn()}};
 let n=0;
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const run=async()=>{const m=++n;try{const list=[await sha($('src').value)];while(list.length<looks.length)list.push(await sha(list.at(-1)));
  if(m===n)show(list)}catch{$('src').disabled=true}};
 show(hashes);$('src').addEventListener('input',run);
-document.fonts.ready.then(()=>{snap();run()});
+document.fonts.ready.then(()=>{snap();fit();run()});
 
 // Downloads. Opened from disk, the links work by themselves. On claude.ai the
 // page has to hand files to the viewer's app; some viewers can't use that.

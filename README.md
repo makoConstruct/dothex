@@ -2,7 +2,7 @@
 
 Fonts that draw each hex digit as a column of four dots: its value in binary, 8 at the top, 1 at the bottom. A hash takes about 30% of the width it does in Inter at the same font size, and it's still ordinary text, so it selects and copies as hex.
 
-![The same SHA-256 hash in Dothex Square, Round, Square 150, Joined, and Joined Variable with every axis at its maximum](preview.png)
+![The same SHA-256 hash in Dothex Joined Variable with every axis at its maximum, Square 150, Round 75, Joined, and Square](preview.png)
 
 [See the specimen page](https://claude.ai/artifact/2kqpQN1RCgZeaP3JHn3DDA), or open `index.html`.
 

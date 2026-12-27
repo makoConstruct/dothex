@@ -4,7 +4,7 @@ google-chrome-stable --headless --allow-file-access-from-files --force-device-sc
 <meta charset="utf-8"><title>Dothex preview</title>
 <style>
 @font-face{font-family:Square;src:url(fonts/DothexSquare.woff2)}
-@font-face{font-family:Round;src:url(fonts/DothexRound.woff2)}
+@font-face{font-family:Round;src:url(fonts/DothexRound75.woff2)}
 @font-face{font-family:Square150;src:url(fonts/DothexSquare150.woff2)}
 @font-face{font-family:Joined;src:url(fonts/DothexJoined.woff2)}
 @font-face{font-family:JoinedVariable;font-weight:100 1000;src:url(fonts/DothexJoinedVariable.woff2)}
@@ -14,9 +14,9 @@ p b{display:block;font:600 17px/24px 'Inter UI',Inter,sans-serif}
 /* 18px between dots: the pitch is 460 of 2816 units */
 p span{display:block;margin-top:6px;font-size:calc(18px*2816/460);line-height:90px;white-space:nowrap}
 </style>
-<p><b>Dothex Square</b><span style="font-family:Square"></span>
-<p><b>Dothex Round</b><span style="font-family:Round"></span>
-<p><b>Dothex Square 150</b><span style="font-family:Square150"></span>
-<p><b>Dothex Joined</b><span style="font-family:Joined"></span>
 <p><b>Dothex Joined Variable, every axis at its maximum</b><span style="font-family:JoinedVariable;font-weight:1000;font-variation-settings:'ROND' 100,'MELT' 100"></span>
+<p><b>Dothex Square 150</b><span style="font-family:Square150"></span>
+<p><b>Dothex Round 75</b><span style="font-family:Round"></span>
+<p><b>Dothex Joined</b><span style="font-family:Joined"></span>
+<p><b>Dothex Square</b><span style="font-family:Square"></span>
 <script>for(const e of document.querySelectorAll('span'))e.textContent='f3f90f1dd347e04f9e380e5f6884498855f70c108ef76d1f89510d23691d38a5' // SHA-256 of "dothex"</script>
